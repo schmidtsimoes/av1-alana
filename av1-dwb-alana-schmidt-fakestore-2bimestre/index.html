@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Store - Loja Online</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    
+    <!-- CSS Customizado -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-store">
+        <div class="container-lg">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-shop"></i> Fake Store
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#produtos">Produtos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#footer">Contato</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero-section py-5 text-white text-center">
+        <div class="container-lg">
+            <h1 class="display-4 fw-bold mb-3">
+                <i class="bi bi-bag-fill"></i> Bem-vindo à Fake Store
+            </h1>
+            <p class="lead mb-0">Descubra os melhores produtos com qualidade e preço justo</p>
+        </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="container-lg my-5" id="produtos">
+        <!-- Search e Filter Section -->
+        <div class="row mb-5">
+            <div class="col-lg-12">
+                <div class="search-filter-container p-4 rounded-4 shadow-sm">
+                    <div class="row g-3">
+                        <!-- Barra de Busca -->
+                        <div class="col-lg-6">
+                            <label for="searchInput" class="form-label fw-bold">
+                                <i class="bi bi-search"></i> Buscar Produto
+                            </label>
+                            <input 
+                                type="text" 
+                                id="searchInput" 
+                                class="form-control form-control-lg" 
+                                placeholder="Digite o nome do produto..."
+                                autocomplete="off"
+                            >
+                        </div>
+
+                        <!-- Filtro por Categoria -->
+                        <div class="col-lg-4">
+                            <label for="filterCategory" class="form-label fw-bold">
+                                <i class="bi bi-funnel"></i> Categoria
+                            </label>
+                            <select id="filterCategory" class="form-select form-select-lg">
+                                <option value="">Todas as categorias</option>
+                                <option value="electronics">Eletrônicos</option>
+                                <option value="jewelery">Joias</option>
+                                <option value="men's clothing">Roupas Masculinas</option>
+                                <option value="women's clothing">Roupas Femininas</option>
+                            </select>
+                        </div>
+
+                        <!-- Botão Resetar -->
+                        <div class="col-lg-2 d-flex align-items-end">
+                            <button id="resetFilters" class="btn btn-outline-primary w-100 fw-bold h-100">
+                                <i class="bi bi-arrow-clockwise"></i> Resetar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="text-center my-5">
+            <div class="spinner-border spinner-store" role="status">
+                <span class="visually-hidden">Carregando...</span>
+            </div>
+            <p class="mt-3 fw-bold text-muted">
+                <i class="bi bi-hourglass-split"></i> Carregando produtos...
+            </p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert" style="display: none;">
+            <i class="bi bi-exclamation-circle-fill"></i> 
+            <strong id="errorText">Erro ao carregar produtos</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- Cards Container -->
+        <div id="cardsContainer" class="row g-4" style="display: none;">
+            <!-- Produtos serão inseridos aqui dinamicamente -->
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="text-center py-5" style="display: none;">
+            <i class="bi bi-search bi-3x text-muted mb-3"></i>
+            <p class="h5 text-muted">Nenhum produto encontrado com os filtros selecionados.</p>
+            <button id="clearSearchBtn" class="btn btn-primary mt-3">
+                <i class="bi bi-arrow-repeat"></i> Limpar Busca
+            </button>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer-store py-5 mt-5 text-white text-center" id="footer">
+        <div class="container-lg">
+            <div class="row mb-4">
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold mb-2">
+                        <i class="bi bi-shop"></i> Fake Store
+                    </h5>
+                    <p class="small">Sua loja online confiável</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold mb-2">
+                        <i class="bi bi-info-circle"></i> Sobre
+                    </h5>
+                    <p class="small">Projeto AV1 - Desenvolvimento Web</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold mb-2">
+                        <i class="bi bi-globe"></i> API
+                    </h5>
+                    <p class="small">Fake Store API - https://fakestoreapi.com</p>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <p class="mb-2">
+                <strong>&copy; 2026 - Fake Store Projeto AV1</strong>
+            </p>
+            <p class="small">
+                Desenvolvido com HTML5, CSS3, Bootstrap 5 e JavaScript puro
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle (com Popper) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript Customizado -->
+    <script src="js/script.js"></script>
+</body>
+</html>
